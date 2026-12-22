@@ -12,7 +12,7 @@ interface PostModule {
 }
 
 const postMod = import.meta.glob<PostModule>('/src/posts/*.md');
-const noteMod = import.meta.glob<PostModule>('/src/notes/*.md');
+const noteMod = import.meta.glob<PostModule>('/src/posts/*.md');
 
 const slugOf = (path: string) => path.split('/').pop()!.replace('.md', '');
 
