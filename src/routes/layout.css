@@ -4,7 +4,23 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
+.katex .sizing.reset-size6.size3 { font-size: 0.7em !important; }
+
 @theme {
   --font-hacker: "IBM Plex Mono", sans-serif; 
 }
-.katex .sizing.reset-size6.size3 { font-size: 0.7em !important; }
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+    *, *::before, *::after {
+        transition-property: background-color, border-color;
+        transition-duration: 500ms;
+        transition-timing-function: ease-in-out;
+    }
+
+    [class*="text-"] {
+        transition-property: color, background-color, border-color;
+    }
+}
+
